@@ -1,0 +1,52 @@
+# FIRE API — примеры запросов
+
+### Health
+GET http://127.0.0.1:8000/
+Accept: application/json
+
+###
+GET http://127.0.0.1:8000/api/health/
+Accept: application/json
+
+###
+# Список обращений
+GET http://127.0.0.1:8000/api/tickets/?skip=0&limit=10
+Accept: application/json
+
+###
+# POST /api/tickets/process — Обработка обращения (AI-анализ + распределение)
+# Обязательные поля: id, description, segment
+POST http://127.0.0.1:8000/api/tickets/process
+Content-Type: application/json
+
+{
+  "id": "fe44694a-10ed-f011-8406-0022481ba5f0",
+  "description": "Здравствуйте. Покупка акций в приложении Freedom Broker. Вопрос: можно ли в приложении совершать покупки акций дробно (когда инвестируется небольшие средства 15-20$)? Если да, то подскажите последовательность действий.",
+  "segment": "VIP",
+  "country": "Казахстан",
+  "region": "Алматинская",
+  "city": "Тургень",
+  "street": "ул. Садовая",
+  "building": "7"
+}
+
+###
+# Минимальный пример (только обязательные поля)
+POST http://127.0.0.1:8000/api/tickets/process
+Content-Type: application/json
+
+{
+  "id": "test-guid-002",
+  "description": "Не могу войти в приложение, выдает ошибку при вводе пароля. Помогите разблокировать счёт.",
+  "segment": "Mass"
+}
+
+###
+# Менеджеры
+GET http://127.0.0.1:8000/api/managers/
+Accept: application/json
+
+###
+# Офисы
+GET http://127.0.0.1:8000/api/business-units/
+Accept: application/json
